@@ -1,0 +1,53 @@
+---
+interface Props {
+  id: string
+}
+
+const { id } = Astro.props
+const tweetId = id.match(/status\/(\d+)/)?.[1] ?? id
+---
+
+<div class="tweet-embed not-prose flex justify-center [&_iframe]:!border-0 [&_iframe]:!bg-transparent [&_iframe]:!rounded-[14px]" data-tweet-id={tweetId}></div>
+
+<script is:inline>
+  ;(function () {
+    function renderTweets() {
+      var containers = document.querySelectorAll('.tweet-embed')
+      var theme =
+        document.documentElement.getAttribute('data-theme') === 'dark'
+          ? 'dark'
+          : 'light'
+
+      function render() {
+        containers.forEach(function (el) {
+          var id = el.getAttribute('data-tweet-id')
+          if (!id || el.getAttribute('data-rendered') === 'true') return
+          el.setAttribute('data-rendered', 'true')
+          window.twttr.widgets.createTweet(id, el, { theme: theme, dnt: true, chrome: 'transparent' }).then(function (iframe) {
+            if (iframe) {
+              iframe.style.border = 'none'
+              iframe.style.background = 'transparent'
+              iframe.setAttribute('allowtransparency', 'true')
+            }
+          })
+        })
+      }
+
+      if (window.twttr) {
+        render()
+      } else if (!document.querySelector('script[src*="platform.twitter.com"]')) {
+        var script = document.createElement('script')
+        script.src = 'https://platform.twitter.com/widgets.js'
+        script.async = true
+        script.onload = render
+        document.head.appendChild(script)
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderTweets)
+    } else {
+      renderTweets()
+    }
+  })()
+</script>

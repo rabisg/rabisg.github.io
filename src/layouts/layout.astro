@@ -5,6 +5,7 @@ import '@/styles/typography.css'
 import Footer from '@/components/footer.astro'
 import Head from '@/components/head.astro'
 import Header from '@/components/header.astro'
+import Posthog from '@/components/posthog.astro'
 import { SITE } from '@/consts'
 import { cn } from '@/lib/utils'
 
@@ -37,5 +38,6 @@ const { class: className } = Astro.props
       <slot />
     </main>
     <Footer />
+    <Posthog />
   </body>
 </html>

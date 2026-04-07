@@ -3,7 +3,7 @@ import type { IconMap, SocialLink, Site } from '@/types'
 export const SITE: Site = {
   title: "Rabi's Blog",
   description: "Rabi's Blog is a collection of his thoughts and experiences.",
-  href: 'rabisg.github.io',
+  href: 'https://rabisg.github.io',
   author: 'Rabi Shankar Guha',
   locale: 'en-US',
   featuredPostCount: 2,
